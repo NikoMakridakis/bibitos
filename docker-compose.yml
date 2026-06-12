@@ -1,0 +1,29 @@
+services:
+  db:
+    image: postgres
+    container_name: postgres
+    restart: always
+    shm_size: 128mb
+    ports:
+     - "5432:5432"
+    environment:
+      POSTGRES_USER_FILE: /run/secrets/db_user
+      POSTGRES_PASSWORD_FILE: /run/secrets/db_pass
+      POSTGRES_DB: db
+    volumes:
+      - ./postgres:/var/lib/postgresql
+    secrets:
+      - db_user
+      - db_pass
+  adminer:
+    image: adminer
+    container_name: adminer
+    restart: always
+    ports:
+      - "8081:8080"
+
+secrets:
+  db_user:
+    file: secrets/db_user.txt
+  db_pass:
+    file: secrets/db_pass.txt

@@ -1,0 +1,30 @@
+logging:
+  level:
+    root: info
+management:
+  info:
+    env:
+      enabled: true
+  endpoints:
+    web:
+      exposure:
+        include: health, info
+info:
+  app:
+    name: "BibitOS"
+    version: v0.0.1
+    author: Charalambos Makridakis
+spring:
+  main:
+    lazy-initialization: true
+  datasource:
+    driver-class-name: org.postgresql.Driver
+    url: ${DB_URL}
+    username: ${DB_USER}
+    password: ${DB_PASS}
+  jpa:
+    hibernate:
+      ddl-auto: validate
+  liquibase:
+    change-log: classpath:db/db.changelog-master.xml
+    enabled: true
