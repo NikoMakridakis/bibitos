@@ -9,7 +9,7 @@ import org.springframework.stereotype.Component;
 @Setter
 @Builder
 @Component
-public class CricketCoach implements Coach {
+public class CricketCoachDomain implements Coach {
 
     public String getDailyWorkout() {
         return "Laufe 5 Kilometer und mache 100 Liegestütze";

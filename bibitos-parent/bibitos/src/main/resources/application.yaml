@@ -1,6 +1,6 @@
 logging:
   level:
-    root: info
+    root: warn
 management:
   info:
     env:
@@ -17,6 +17,7 @@ info:
 spring:
   main:
     lazy-initialization: true
+    banner-mode: off
   datasource:
     driver-class-name: org.postgresql.Driver
     url: ${DB_URL}
@@ -25,6 +26,7 @@ spring:
   jpa:
     hibernate:
       ddl-auto: validate
+    open-in-view: true
   liquibase:
     change-log: classpath:db/db.changelog-master.xml
     enabled: true
