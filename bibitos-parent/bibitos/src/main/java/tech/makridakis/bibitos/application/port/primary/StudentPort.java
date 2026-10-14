@@ -12,8 +12,6 @@ public interface StudentPort {
 
     List<StudentDomain> getAllStudents();
 
-    StudentDomain getStudentByLastName(String lastName);
-
     void updateStudent(StudentDomain studentDomain);
 
     void deleteStudentById(Integer id);

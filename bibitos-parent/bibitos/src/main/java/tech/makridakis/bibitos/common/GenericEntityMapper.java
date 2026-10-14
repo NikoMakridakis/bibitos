@@ -2,7 +2,7 @@ package tech.makridakis.bibitos.common;
 
 import java.util.List;
 
-public interface GenericMapper<D, E> {
+public interface GenericEntityMapper<D, E> {
 
     E toEntity(D domain);
 

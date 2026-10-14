@@ -4,7 +4,6 @@ import net.datafaker.Faker;
 import org.springframework.boot.CommandLineRunner;
 import org.springframework.boot.SpringApplication;
 import org.springframework.boot.autoconfigure.SpringBootApplication;
-import org.springframework.context.annotation.Bean;
 import tech.makridakis.bibitos.application.port.primary.StudentPort;
 import tech.makridakis.bibitos.domain.model.StudentDomain;
 
@@ -17,11 +16,10 @@ public class BibitosApplication {
         SpringApplication.run(BibitosApplication.class, args);
     }
 
-    @Bean
+//    @Bean
     public CommandLineRunner commandLineRunner(StudentPort studentPort, Faker faker) {
         return runner -> {
             System.out.println("--- Anwendung gestartet ---");
-
             crudStudents(studentPort, faker);
         };
     }

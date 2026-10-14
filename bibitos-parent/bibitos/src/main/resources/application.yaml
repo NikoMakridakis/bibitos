@@ -1,6 +1,6 @@
 logging:
   level:
-    root: warn
+    root: info
 management:
   info:
     env:
@@ -17,7 +17,6 @@ info:
 spring:
   main:
     lazy-initialization: true
-    banner-mode: off
   datasource:
     driver-class-name: org.postgresql.Driver
     url: ${DB_URL}

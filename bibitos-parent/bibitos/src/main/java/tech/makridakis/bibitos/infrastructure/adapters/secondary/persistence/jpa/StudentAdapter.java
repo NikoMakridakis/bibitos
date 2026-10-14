@@ -6,7 +6,7 @@ import tech.makridakis.bibitos.application.port.secondary.StudentRepositoryPort;
 import tech.makridakis.bibitos.domain.model.StudentDomain;
 import tech.makridakis.bibitos.infrastructure.adapters.secondary.persistence.jpa.dao.StudentDAO;
 import tech.makridakis.bibitos.infrastructure.adapters.secondary.persistence.jpa.entity.StudentEntity;
-import tech.makridakis.bibitos.infrastructure.adapters.secondary.persistence.jpa.mapper.StudentMapper;
+import tech.makridakis.bibitos.infrastructure.adapters.secondary.persistence.jpa.mapper.StudentEntityMapper;
 
 import java.util.List;
 
@@ -15,7 +15,7 @@ import java.util.List;
 public class StudentAdapter implements StudentRepositoryPort {
 
     private final StudentDAO studentRepository;
-    private final StudentMapper studentMapper;
+    private final StudentEntityMapper studentMapper;
 
     @Override
     public Integer saveByDomain(StudentDomain student) {

@@ -38,9 +38,4 @@ public class StudentService implements StudentPort {
     public List<StudentDomain> getAllStudents() {
         return studentRepositoryPort.findAll();
     }
-
-    @Override
-    public StudentDomain getStudentByLastName(String lastName) {
-        return studentRepositoryPort.findStudentByLastName(lastName);
-    }
 }
