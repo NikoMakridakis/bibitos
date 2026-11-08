@@ -13,7 +13,7 @@ info:
   app:
     name: "BibitOS"
     version: v0.0.1
-    author: Charalambos Makridakis
+    author: Niko Makridakis
 spring:
   main:
     lazy-initialization: true
@@ -29,3 +29,7 @@ spring:
   liquibase:
     change-log: classpath:db/db.changelog-master.xml
     enabled: true
+  data:
+    rest:
+      detection-strategy: annotated
+      base-path: /api

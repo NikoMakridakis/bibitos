@@ -6,5 +6,7 @@
         http://www.liquibase.org/xml/ns/dbchangelog/dbchangelog-latest.xsd">
 
     <include file="/db/changelog/001_create_student_table.xml" />
+    <include file="/db/changelog/002_create_employee_table.xml" />
+    <include file="/db/changelog/003_create_laptop_table.xml" />
 
 </databaseChangeLog>
