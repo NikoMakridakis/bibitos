@@ -1,0 +1,47 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<databaseChangeLog
+        xmlns="http://www.liquibase.org/xml/ns/dbchangelog"
+        xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+        xsi:schemaLocation="http://www.liquibase.org/xml/ns/dbchangelog
+        http://www.liquibase.org/xml/ns/dbchangelog/dbchangelog-latest.xsd">
+
+    <changeSet id="04-table-roles-and-pw-to-employee" author="MakCh01-ext">
+        <addUniqueConstraint
+                tableName="employee"
+                columnNames="email"
+                constraintName="uk_employee_email"/>
+
+        <addColumn tableName="employee">
+            <column name="password" type="varchar(68)">
+                <constraints nullable="false"/>
+            </column>
+            <column name="enabled" type="boolean" defaultValueBoolean="true">
+                <constraints nullable="false"/>
+            </column>
+        </addColumn>
+
+        <createTable tableName="roles">
+            <column name="email" type="varchar(45)">
+                <constraints nullable="false"/>
+            </column>
+            <column name="role" type="varchar(50)">
+                <constraints nullable="false"/>
+            </column>
+        </createTable>
+
+        <addForeignKeyConstraint
+                baseTableName="roles"
+                baseColumnNames="email"
+                constraintName="fk_roles_employee_email"
+                referencedTableName="employee"
+                referencedColumnNames="email"
+                onDelete="CASCADE"
+                onUpdate="CASCADE"/>
+
+        <createIndex indexName="ix_roles_email_role" tableName="roles" unique="true">
+            <column name="email"/>
+            <column name="role"/>
+        </createIndex>
+    </changeSet>
+
+</databaseChangeLog>

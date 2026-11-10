@@ -8,5 +8,6 @@
     <include file="/db/changelog/001_create_student_table.xml" />
     <include file="/db/changelog/002_create_employee_table.xml" />
     <include file="/db/changelog/003_create_laptop_table.xml" />
+    <include file="/db/changelog/004_create_table_roles_and_add_pw_to_employee.xml" />
 
 </databaseChangeLog>
