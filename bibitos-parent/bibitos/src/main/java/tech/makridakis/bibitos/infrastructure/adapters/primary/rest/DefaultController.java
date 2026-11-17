@@ -7,7 +7,6 @@ import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RestController;
 import tech.makridakis.bibitos.application.port.primary.CoachPort;
 
-
 @RestController
 @RequestMapping("/api")
 @RequiredArgsConstructor

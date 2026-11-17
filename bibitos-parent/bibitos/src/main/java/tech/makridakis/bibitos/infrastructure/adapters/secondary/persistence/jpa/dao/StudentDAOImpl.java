@@ -33,7 +33,9 @@ public class StudentDAOImpl implements StudentDAO {
 
     @Override
     public StudentEntity findStudentByLastName(String lastName) {
-        return entityManager.createQuery("FROM StudentEntity WHERE lastName = :lastName", StudentEntity.class).setParameter("lastName", lastName).getSingleResult();
+        return entityManager.createQuery("FROM StudentEntity WHERE lastName = :lastName", StudentEntity.class)
+                .setParameter("lastName", lastName)
+                .getSingleResult();
     }
 
     @Override
