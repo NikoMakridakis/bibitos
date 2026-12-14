@@ -1,0 +1,57 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<databaseChangeLog
+        xmlns="http://www.liquibase.org/xml/ns/dbchangelog"
+        xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+        xsi:schemaLocation="http://www.liquibase.org/xml/ns/dbchangelog
+        http://www.liquibase.org/xml/ns/dbchangelog/dbchangelog-latest.xsd">
+
+    <changeSet id="08-create-table-participant-and-participant-course" author="MakCh01-ext">
+
+        <createTable tableName="participant">
+
+            <column name="id" autoIncrement="true" type="bigint">
+                <constraints nullable="false" primaryKey="true"/>
+            </column>
+
+            <column name="first_name" type="varchar(45)"/>
+
+            <column name="last_name" type="varchar(45)"/>
+
+            <column name="email" type="varchar(45)"/>
+
+        </createTable>
+
+        <createTable tableName="participant_course">
+
+            <column name="participant_id" type="bigint">
+                <constraints nullable="false"/>
+            </column>
+
+            <column name="course_id" type="bigint">
+                <constraints nullable="false"/>
+            </column>
+
+        </createTable>
+
+        <addPrimaryKey
+                tableName="participant_course"
+                columnNames="participant_id, course_id"
+                constraintName="pk_participant_course"/>
+
+        <addForeignKeyConstraint
+                baseTableName="participant_course"
+                baseColumnNames="participant_id"
+                constraintName="fk_participant_course_participant"
+                referencedTableName="participant"
+                referencedColumnNames="id"/>
+
+        <addForeignKeyConstraint
+                baseTableName="participant_course"
+                baseColumnNames="course_id"
+                constraintName="fk_participant_course_course"
+                referencedTableName="course"
+                referencedColumnNames="id"/>
+
+    </changeSet>
+
+</databaseChangeLog>

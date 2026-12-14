@@ -1,0 +1,52 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<databaseChangeLog
+        xmlns="http://www.liquibase.org/xml/ns/dbchangelog"
+        xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+        xsi:schemaLocation="http://www.liquibase.org/xml/ns/dbchangelog
+        http://www.liquibase.org/xml/ns/dbchangelog/dbchangelog-latest.xsd">
+
+    <changeSet id="05-create-table-instructor-and-instructor-detail" author="MakCh01-ext">
+
+        <createTable tableName="instructor_detail">
+
+            <column name="id" autoIncrement="true" type="bigint">
+                <constraints nullable="false" primaryKey="true"/>
+            </column>
+
+            <column name="yt_channel" type="varchar(128)"/>
+
+            <column name="hobby" type="varchar(45)"/>
+
+        </createTable>
+
+        <createTable tableName="instructor">
+
+            <column name="id" autoIncrement="true" type="bigint">
+                <constraints nullable="false" primaryKey="true"/>
+            </column>
+
+            <column name="first_name" type="varchar(45)"/>
+
+            <column name="last_name" type="varchar(45)"/>
+
+            <column name="email" type="varchar(45)"/>
+
+            <column name="instructor_detail_id" type="bigint"/>
+
+        </createTable>
+
+        <addForeignKeyConstraint
+                baseTableName="instructor"
+                baseColumnNames="instructor_detail_id"
+                constraintName="fk_instructor_instructor_detail"
+                referencedTableName="instructor_detail"
+                referencedColumnNames="id"/>
+
+        <addUniqueConstraint
+                tableName="instructor"
+                columnNames="instructor_detail_id"
+                constraintName="uk_instructor_instructor_detail_id"/>
+
+    </changeSet>
+
+</databaseChangeLog>

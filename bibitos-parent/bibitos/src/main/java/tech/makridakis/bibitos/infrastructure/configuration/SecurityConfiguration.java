@@ -37,6 +37,7 @@ public class SecurityConfiguration {
                             .requestMatchers(HttpMethod.PUT, "/api/employee/**").hasRole("MANAGER")
                             .requestMatchers(HttpMethod.POST, "/api/employee/**").hasRole("MANAGER")
                             .requestMatchers(HttpMethod.DELETE, "/api/employee/**").hasRole("ADMIN")
+                            .anyRequest().permitAll()
         );
 
         return http.build();

@@ -9,5 +9,9 @@
     <include file="/db/changelog/002_create_employee_table.xml" />
     <include file="/db/changelog/003_create_laptop_table.xml" />
     <include file="/db/changelog/004_create_table_roles_and_add_pw_to_employee.xml" />
+    <include file="/db/changelog/005_create_instructor_and_instructor_detail_table.xml" />
+    <include file="/db/changelog/006_create_course_table.xml" />
+    <include file="/db/changelog/007_create_review_table.xml" />
+    <include file="/db/changelog/008_create_participant_and_participant_course_table.xml" />
 
 </databaseChangeLog>

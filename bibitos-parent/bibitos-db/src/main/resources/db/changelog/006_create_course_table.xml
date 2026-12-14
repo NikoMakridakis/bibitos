@@ -1,0 +1,37 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<databaseChangeLog
+        xmlns="http://www.liquibase.org/xml/ns/dbchangelog"
+        xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+        xsi:schemaLocation="http://www.liquibase.org/xml/ns/dbchangelog
+        http://www.liquibase.org/xml/ns/dbchangelog/dbchangelog-latest.xsd">
+
+    <changeSet id="06-create-table-course" author="MakCh01-ext">
+
+        <createTable tableName="course">
+
+            <column name="id" autoIncrement="true" type="bigint">
+                <constraints nullable="false" primaryKey="true" />
+            </column>
+
+            <column name="title" type="varchar(128)"/>
+
+            <column name="instructor_id" type="bigint"/>
+
+        </createTable>
+
+        <addUniqueConstraint
+                tableName="course"
+                columnNames="title"
+                constraintName="uk_course_title"/>
+
+        <addForeignKeyConstraint
+                baseTableName="course"
+                baseColumnNames="instructor_id"
+                constraintName="fk_course_instructor"
+                referencedTableName="instructor"
+                referencedColumnNames="id"/>
+
+    </changeSet>
+
+
+</databaseChangeLog>
